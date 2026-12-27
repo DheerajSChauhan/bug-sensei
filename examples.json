@@ -1,0 +1,97 @@
+[
+  [
+    "JavaScript",
+    "TypeError: foo is not a function",
+    "This value can't be called"
+  ],
+  [
+    "TypeScript",
+    "Type 'string' is not assignable to type 'number'",
+    "Types don't match"
+  ],
+  [
+    "Python",
+    "IndexError: list index out of range",
+    "Index outside the sequence"
+  ],
+  [
+    "Java",
+    "error: cannot find symbol",
+    "Unknown Java symbol"
+  ],
+  [
+    "Java",
+    "java.lang.NullPointerException",
+    "Null reference"
+  ],
+  [
+    "C",
+    "error: 'size' undeclared (first use in this function)",
+    "Undeclared identifier"
+  ],
+  [
+    "C",
+    "implicit declaration of function printf",
+    "Missing function prototype"
+  ],
+  [
+    "C++",
+    "no matching function for call to print(int)",
+    "No matching overload"
+  ],
+  [
+    "C++",
+    "undefined reference to main",
+    "Missing definition"
+  ],
+  [
+    "C#",
+    "CS0103: The name score does not exist in the current context",
+    "Name outside scope"
+  ],
+  [
+    "C#",
+    "CS0246: The type or namespace name Widget could not be found",
+    "Missing type or namespace"
+  ],
+  [
+    "Go",
+    "declared and not used: result",
+    "Unused Go declaration"
+  ],
+  [
+    "Go",
+    "panic: runtime error: invalid memory address or nil pointer dereference",
+    "Nil pointer"
+  ],
+  [
+    "Rust",
+    "error[E0382]: borrow of moved value: data",
+    "Value already moved"
+  ],
+  [
+    "Rust",
+    "error[E0502]: cannot borrow data as mutable",
+    "Conflicting borrows"
+  ],
+  [
+    "PHP",
+    "PHP Warning: Undefined variable $user",
+    "Uninitialized variable"
+  ],
+  [
+    "PHP",
+    "PHP Warning: Undefined array key \"name\"",
+    "Missing array key"
+  ],
+  [
+    "Ruby",
+    "NoMethodError: undefined method upcase for nil:NilClass",
+    "Unknown Ruby method"
+  ],
+  [
+    "Ruby",
+    "NameError: uninitialized constant Widget",
+    "Missing Ruby constant"
+  ]
+]

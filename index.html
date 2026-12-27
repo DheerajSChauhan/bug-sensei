@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bug Sensei • Reactions</title><style>
+body{margin:0;background:#14131c;color:#fff;font:15px system-ui;display:grid;min-height:100vh;place-items:center}main{display:flex;align-items:center;justify-content:center;gap:5vw;flex-wrap:wrap;padding:24px}section,article{width:min(330px,85vw)}h1{font-size:42px;letter-spacing:-2px;margin:10px 0}p,output{color:#c0bdcd;line-height:1.6}nav{display:grid;gap:8px;grid-template-columns:1fr 1fr}button{font:inherit;font-size:14px;cursor:pointer;color:inherit;background:#2a2836;border:1px solid #424051;border-radius:9px;padding:11px}button:hover{border-color:#ffc0cb}.active{background:#ffc0cb;color:#201525}article{background:#252232;border-radius:19px;overflow:hidden;padding-bottom:20px}img{width:100%;aspect-ratio:1;object-fit:contain;background:#191822;display:block;margin-bottom:18px}article :is(small,h2,button,output){margin-left:20px;margin-right:20px}small,b{color:#ffb4c8;text-transform:uppercase;letter-spacing:2px;font-size:11px}h2{font-size:20px;margin-top:7px;min-height:54px}output{font-size:12px;margin:0!important}
+select,pre{font:inherit;color:white;background:#272532;padding:10px;border:0;border-radius:8px;width:100%;box-sizing:border-box}pre{font:13px monospace;white-space:pre-wrap}#answer{line-height:1.5}a{color:#ffb4c8}</style><main><section><b>Bug Sensei / 0.5</b><h1>Reaction studio</h1><p>Choose a coding moment to preview its reaction. Remix cycles through every image for that moment.</p><nav></nav><p>Try an offline explanation</p><select aria-label="Example diagnostic"></select><pre></pre><div id="answer"></div><p><a href="https://github.com/DheerajSChauhan/bug-sensei">Source & installation ↗</a></p></section><article><img alt=""><small></small><h2></h2><button>↻ Remix</button><output></output></article></main><script>const module={};</script><script src="reactions.js"></script><script src="explain.js"></script><script>const samples=[["JavaScript","TypeError: foo is not a function","This value can't be called"],["TypeScript","Type 'string' is not assignable to type 'number'","Types don't match"],["Python","IndexError: list index out of range","Index outside the sequence"],["Java","error: cannot find symbol","Unknown Java symbol"],["Java","java.lang.NullPointerException","Null reference"],["C","error: 'size' undeclared (first use in this function)","Undeclared identifier"],["C","implicit declaration of function printf","Missing function prototype"],["C++","no matching function for call to print(int)","No matching overload"],["C++","undefined reference to main","Missing definition"],["C#","CS0103: The name score does not exist in the current context","Name outside scope"],["C#","CS0246: The type or namespace name Widget could not be found","Missing type or namespace"],["Go","declared and not used: result","Unused Go declaration"],["Go","panic: runtime error: invalid memory address or nil pointer dereference","Nil pointer"],["Rust","error[E0382]: borrow of moved value: data","Value already moved"],["Rust","error[E0502]: cannot borrow data as mutable","Conflicting borrows"],["PHP","PHP Warning: Undefined variable $user","Uninitialized variable"],["PHP","PHP Warning: Undefined array key \"name\"","Missing array key"],["Ruby","NoMethodError: undefined method upcase for nil:NilClass","Unknown Ruby method"],["Ruby","NameError: uninitialized constant Widget","Missing Ruby constant"]];let react=createReactions(),state;
+function show(shuffle=false){
+ const r=react({...state,shuffle});
+ document.querySelector('img').src='media/'+r.image;
+ document.querySelector('h2').textContent=r.caption;
+ document.querySelector('small').textContent = r.label+' · '+(moods[r.mood][1].indexOf(r.image)+1)+' / '+moods[r.mood][1].length;
+ document.querySelector('output').textContent=state.uri?state.count+' errors in demo.ts':'No file open';
+}
+for(const [id,[label]] of Object.entries(moods)){
+ const b=document.createElement('button');
+ b.textContent=label;
+ b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ react=createReactions();
+ state={uri:id==='idle'?null:'demo',matched:id!=='unknown',count:({error:1,unknown:1,combo:4,boss:7,progress:2})[id]||0};
+ if(id==='progress'||id==='victory')react({...state,count:5});
+ show();
+ };
+ document.querySelector('nav').append(b);
+ if(id==='error')b.click();
+}
+document.querySelector('article button').onclick=()=>show(true);
+
+const select=document.querySelector('select');
+samples.forEach(([lang,,title],i)=>select.add(new Option(lang+' · '+title,i)));
+function update(){
+ const msg=samples[select.selectedIndex][1], result=module.exports(msg);
+ document.querySelector('pre').textContent=msg;
+ document.querySelector('#answer').textContent=result.reason+' '+result.fix;
+}
+select.onchange=()=>{update();document.querySelectorAll('nav button')[2].click()};
+update();
+</script>

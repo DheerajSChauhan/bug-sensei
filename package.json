@@ -1,0 +1,56 @@
+{
+  "name": "bug-sensei",
+  "displayName": "Bug Sensei",
+  "version": "0.5.0",
+  "publisher": "local-dojo",
+  "description": "Anime reactions and offline explanations for common errors across 11 programming languages.",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "test": "node --test test.js"
+  },
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "sensei.panel",
+          "name": "Bug Sensei",
+          "type": "webview",
+          "initialSize": 500
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sensei.paste",
+        "title": "Bug Sensei: Explain Error Text"
+      },
+      {
+        "command": "sensei.open",
+        "title": "Bug Sensei: Show Current Errors"
+      },
+      {
+        "command": "sensei.images",
+        "title": "Bug Sensei: Manage Reaction Images"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DheerajSChauhan/bug-sensei.git"
+  },
+  "files": [
+    "media",
+    "extension.js",
+    "explain.js",
+    "library.js",
+    "sidebar.js",
+    "reactions.js",
+    "README.md"
+  ]
+}
